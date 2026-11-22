@@ -1,529 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Rohith Palla — Junior Software Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rohith Palla – Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script>
+document.documentElement.className+=' js';
+try{var t=localStorage.getItem('th');if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
 <style>
-:root {
-  --navy:    #050d1f;
-  --navy2:   #0b1a3a;
-  --blue:    #2563eb;
-  --blue2:   #3b82f6;
-  --violet:  #7c3aed;
-  --cyan:    #06b6d4;
-  --teal:    #0d9488;
-  --gold:    #f59e0b;
-  --cream:   #f0f4ff;
-  --white:   #ffffff;
-  --ink:     #0f172a;
-  --body:    #1e293b;
-  --muted:   #475569;
-  --light:   #94a3b8;
-  --border:  #e2e8f0;
-  --card:    #ffffff;
-  --sb:      #f8fafc;
-  --tag-bg:  #eff6ff;
-  --tag-c:   #1d4ed8;
-  --grad1: linear-gradient(135deg,#050d1f 0%,#0b1a3a 40%,#0f2d5a 100%);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--body);line-height:1.6;overflow-x:hidden;cursor:none}
-
-/* ── CUSTOM CURSOR ── */
-#cursor{position:fixed;width:12px;height:12px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference}
-#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(6,182,212,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease}
-body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:22px;height:22px;background:var(--violet)}
-body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{width:50px;height:50px;border-color:rgba(124,58,237,.5)}
-
-/* ── PARTICLES CANVAS ── */
-#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(5,13,31,.88);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:68px;border-bottom:1px solid rgba(255,255,255,.07)}
-.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;letter-spacing:-.01em}
-.nav-logo span{color:var(--cyan)}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover{color:var(--cyan)}
-
-/* ── HERO ── */
-.hero{min-height:100vh;background:var(--grad1);position:relative;display:flex;align-items:center;overflow:hidden;padding-top:68px}
-.hero-bg-glow{position:absolute;inset:0;pointer-events:none}
-.hero-bg-glow .g1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.18) 0%,transparent 70%);top:-150px;right:-100px;animation:floatA 8s ease-in-out infinite}
-.hero-bg-glow .g2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.12) 0%,transparent 70%);bottom:-100px;left:10%;animation:floatB 10s ease-in-out infinite}
-.hero-bg-glow .g3{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 70%);top:40%;left:40%;animation:floatA 7s ease-in-out infinite reverse}
-@keyframes floatA{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.05)}}
-@keyframes floatB{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(30px) scale(.95)}}
-
-/* grid lines */
-.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
-
-.hero-inner{max-width:1200px;margin:0 auto;padding:80px 56px;display:grid;grid-template-columns:1fr 480px;gap:64px;align-items:center;position:relative;z-index:2;width:100%}
-
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.3);color:var(--cyan);border-radius:100px;padding:7px 18px;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
-.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.5)}}
-
-.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,5.5vw,5rem);color:#fff;line-height:1;letter-spacing:-.03em;margin-bottom:14px}
-.hero-name .line2{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.4);display:block}
-.hero-name .hi{color:var(--cyan);font-style:italic}
-
-.hero-title{color:rgba(255,255,255,.5);font-size:1rem;font-weight:400;margin-bottom:28px;letter-spacing:.02em}
-.hero-desc{color:rgba(255,255,255,.68);font-size:.94rem;line-height:1.8;max-width:500px;margin-bottom:44px}
-
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;text-decoration:none;padding:14px 30px;border-radius:10px;font-weight:600;font-size:.9rem;transition:transform .2s,opacity .2s;border:none;cursor:none}
-.btn-primary:hover{transform:translateY(-2px);opacity:.9}
-.btn-outline{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.85);text-decoration:none;padding:14px 30px;border-radius:10px;font-weight:500;font-size:.9rem;border:1px solid rgba(255,255,255,.18);transition:all .2s;cursor:none}
-.btn-outline:hover{background:rgba(255,255,255,.12);border-color:var(--cyan)}
-
-/* hero right — floating cards */
-.hero-cards{display:flex;flex-direction:column;gap:14px}
-.hcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(8px);animation:cardIn .7s both}
-.hcard:nth-child(2){animation-delay:.1s;margin-left:20px}
-.hcard:nth-child(3){animation-delay:.2s}
-.hcard:nth-child(4){animation-delay:.3s;margin-left:20px}
-@keyframes cardIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
-.hcard-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
-.hcard-icon.blue{background:linear-gradient(135deg,rgba(37,99,235,.4),rgba(59,130,246,.3))}
-.hcard-icon.cyan{background:linear-gradient(135deg,rgba(6,182,212,.4),rgba(13,148,136,.3))}
-.hcard-icon.violet{background:linear-gradient(135deg,rgba(124,58,237,.4),rgba(139,92,246,.3))}
-.hcard-icon.gold{background:linear-gradient(135deg,rgba(245,158,11,.4),rgba(251,191,36,.3))}
-.hcard-val{color:#fff;font-size:1.2rem;font-weight:700;font-family:'Syne',sans-serif;line-height:1}
-.hcard-lbl{color:rgba(255,255,255,.45);font-size:.78rem;margin-top:2px}
-
-/* ── SECTIONS ── */
-section{padding:100px 0;position:relative;z-index:1}
-.container{max-width:1100px;margin:0 auto;padding:0 56px}
-
-.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:56px}
-.sec-head h2{font-family:'Syne',sans-serif;font-weight:700;font-size:2rem;color:var(--navy)}
-.sec-pill{background:var(--tag-bg);color:var(--tag-c);border-radius:100px;padding:4px 14px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.sec-line{flex:1;height:1px;background:var(--border)}
-
-/* ── SKILLS ── */
-.skills-wrap{background:var(--navy)}
-.skills-wrap .sec-head h2{color:#fff}
-.skills-wrap .sec-line{background:rgba(255,255,255,.12)}
-.skills-wrap .sec-pill{background:rgba(6,182,212,.15);color:var(--cyan)}
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sk-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px;transition:border-color .25s,background .25s}
-.sk-card:hover{background:rgba(255,255,255,.09);border-color:rgba(6,182,212,.35)}
-.sk-icon{font-size:1.7rem;margin-bottom:14px}
-.sk-card h3{color:rgba(255,255,255,.55);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
-.sk-tags{display:flex;flex-wrap:wrap;gap:8px}
-.sk-tag{background:rgba(37,99,235,.18);border:1px solid rgba(37,99,235,.28);color:rgba(255,255,255,.82);border-radius:6px;padding:5px 11px;font-size:.78rem;font-family:'JetBrains Mono',monospace;transition:background .2s}
-.sk-tag:hover{background:rgba(37,99,235,.35)}
-
-/* ── EXPERIENCE ── */
-.exp-wrap{background:var(--cream)}
-.timeline{position:relative;padding-left:0}
-.timeline::before{content:'';position:absolute;left:22px;top:12px;bottom:12px;width:2px;background:linear-gradient(to bottom,var(--blue),var(--violet),var(--cyan));border-radius:2px}
-.exp-item{display:flex;gap:28px;margin-bottom:28px;align-items:flex-start}
-.exp-dot{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:#fff;border:2.5px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.1rem;position:relative;z-index:2;box-shadow:0 0 0 5px var(--cream)}
-.exp-body{flex:1;background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px 30px;box-shadow:0 2px 16px rgba(15,32,68,.06);transition:box-shadow .2s}
-.exp-body:hover{box-shadow:0 8px 32px rgba(15,32,68,.12)}
-.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:4px;flex-wrap:wrap}
-.exp-company{font-family:'Syne',sans-serif;font-weight:700;color:var(--navy);font-size:1.08rem}
-.exp-role{color:var(--blue);font-weight:500;font-size:.88rem;font-style:italic;margin-top:2px}
-.exp-right{text-align:right;flex-shrink:0}
-.exp-dates{color:var(--muted);font-size:.8rem;font-weight:500;font-family:'JetBrains Mono',monospace}
-.exp-loc{color:var(--light);font-size:.78rem;margin-top:2px}
-.exp-divider{height:1px;background:var(--border);margin:16px 0}
-/* ── FIXED BULLETS ── */
-.exp-blist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
-.exp-blist li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:baseline}
-.exp-blist li .arrow{color:var(--blue);font-size:.78rem;line-height:1.7;flex-shrink:0}
-.exp-blist li .txt{color:var(--body);font-size:.9rem;line-height:1.72}
-.exp-blist li .txt strong{color:var(--navy);font-weight:600}
-
-/* ── PROJECTS ── */
-.proj-wrap{background:var(--sb)}
-.dw-feat{background:linear-gradient(135deg,var(--navy) 0%,#0e2451 50%,#14215e 100%);border-radius:22px;padding:48px;margin-bottom:24px;position:relative;overflow:hidden}
-.dw-feat::after{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.2),transparent 70%);pointer-events:none}
-.dw-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);color:var(--gold);border-radius:100px;padding:6px 16px;font-size:.73rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:20px}
-.dw-feat h3{font-family:'Syne',sans-serif;font-weight:700;color:#fff;font-size:1.9rem;margin-bottom:12px}
-.dw-feat p{color:rgba(255,255,255,.68);font-size:.91rem;line-height:1.78;max-width:560px;margin-bottom:28px}
-.dw-layers{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
-.dw-l{border-radius:12px;padding:16px 20px;flex:1;min-width:150px}
-.dw-l.b{background:rgba(180,83,9,.2);border:1px solid rgba(180,83,9,.4)}
-.dw-l.s{background:rgba(100,116,139,.2);border:1px solid rgba(100,116,139,.35)}
-.dw-l.g{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4)}
-.dw-ln{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
-.dw-l.b .dw-ln{color:#fb923c}.dw-l.s .dw-ln{color:#94a3b8}.dw-l.g .dw-ln{color:var(--gold)}
-.dw-l p{color:rgba(255,255,255,.55);font-size:.79rem;line-height:1.55;margin:0}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
-.pc{background:#fff;border-radius:18px;border:1px solid var(--border);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
-.pc:hover{transform:translateY(-5px);box-shadow:0 20px 56px rgba(15,32,68,.13)}
-.pc-top{padding:26px 26px 0;display:flex;align-items:flex-start;justify-content:space-between}
-.pc-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
-.pc-icon.b{background:linear-gradient(135deg,#dbeafe,#bfdbfe)}
-.pc-icon.p{background:linear-gradient(135deg,#ede9fe,#ddd6fe)}
-.pc-link{color:var(--blue);font-size:1rem;text-decoration:none;transition:transform .2s;cursor:none}
-.pc-link:hover{transform:scale(1.2)}
-.pc-body{padding:18px 26px 26px;flex:1;display:flex;flex-direction:column}
-.pc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.15rem;color:var(--navy);margin-bottom:10px}
-.pc-desc{color:var(--muted);font-size:.87rem;line-height:1.72;flex:1;margin-bottom:18px}
-.pc-stack{display:flex;flex-wrap:wrap;gap:7px}
-.pc-tag{background:var(--tag-bg);color:var(--tag-c);border-radius:6px;padding:4px 10px;font-size:.73rem;font-family:'JetBrains Mono',monospace;font-weight:500}
-
-/* ── EDUCATION ── */
-.edu-wrap{background:var(--cream)}
-.edu-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:38px;display:flex;align-items:center;gap:32px;max-width:720px;box-shadow:0 4px 24px rgba(15,32,68,.07)}
-.edu-icon{width:76px;height:76px;border-radius:18px;flex-shrink:0;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;font-size:2rem}
-.edu-deg{font-family:'Syne',sans-serif;font-weight:700;font-size:1.22rem;color:var(--navy);margin-bottom:4px}
-.edu-school{color:var(--blue);font-weight:600;font-size:.92rem;margin-bottom:4px}
-.edu-meta{color:var(--muted);font-size:.83rem}
-.edu-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.edu-tag{background:var(--sb);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 11px;font-size:.77rem}
-
-/* ── CONTACT ── */
-.contact-wrap{background:var(--navy)}
-.contact-wrap .sec-head h2{color:#fff}
-.contact-wrap .sec-line{background:rgba(255,255,255,.1)}
-.contact-wrap .sec-pill{background:rgba(6,182,212,.15);color:var(--cyan)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.contact-desc{color:rgba(255,255,255,.62);font-size:.97rem;line-height:1.85}
-.contact-links{display:flex;flex-direction:column;gap:14px}
-.cl{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px 20px;text-decoration:none;transition:all .2s;color:#fff;cursor:none}
-.cl:hover{background:rgba(255,255,255,.09);border-color:var(--cyan);transform:translateX(4px)}
-.cl-ic{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1rem}
-.cl-lbl{color:rgba(255,255,255,.45);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
-.cl-val{font-weight:500;font-size:.88rem}
-
-/* ── FOOTER ── */
-footer{background:#030810;padding:24px 56px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.05)}
-footer p{color:rgba(255,255,255,.25);font-size:.8rem}
-
-/* ── SCROLL REVEAL ── */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:768px){
-  nav{padding:0 20px}.nav-links{display:none}
-  .hero-inner{grid-template-columns:1fr;padding:80px 24px 48px}
-  .hero-cards{display:none}
-  .skills-grid{grid-template-columns:1fr 1fr}
-  .contact-grid{grid-template-columns:1fr}
-  .container{padding:0 24px}section{padding:70px 0}
-  .edu-card{flex-direction:column;gap:20px}
-  footer{flex-direction:column;gap:8px;text-align:center}
-}
+:root{--bg:#f3f5f9;--tx:#0d1424;--mut:#55627a;--line:rgba(13,20,36,.13);--glass:rgba(255,255,255,.74);--ac:#94560f;--chip:rgba(148,86,15,.1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090e1b;--tx:#e9eef8;--mut:#98a5bd;--line:rgba(255,255,255,.11);--glass:rgba(16,23,40,.66);--ac:#f0bd4a;--chip:rgba(240,189,74,.11)}}
+:root[data-theme="dark"]{--bg:#090e1b;--tx:#e9eef8;--mut:#98a5bd;--line:rgba(255,255,255,.11);--glass:rgba(16,23,40,.66);--ac:#f0bd4a;--chip:rgba(240,189,74,.11)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;z-index:12}
+nav{position:fixed;top:0;left:0;right:0;z-index:11;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav b{font:700 18px "Bricolage Grotesque",sans-serif}
+nav div{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--mut);font-size:15px;transition:color .2s}
+nav a:hover{color:var(--tx)}
+#th{background:none;border:1px solid var(--line);color:var(--tx);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:16px}
+section{padding:96px 5vw;max-width:1120px;margin:0 auto}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 36px}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+#hero .in1{max-width:620px}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:6px 14px;font-size:14px;color:var(--mut)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}}
+h1{font-size:clamp(36px,6.4vw,68px);margin:22px 0 18px;letter-spacing:-.02em}
+.role{font-size:clamp(17px,2.2vw,21px);color:var(--ac);min-height:1.7em;font-weight:500}
+.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--ac);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.sub{color:var(--mut);margin:14px 0 28px;max-width:52ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:var(--glass);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.p{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:56px;max-width:760px}
+.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s ease-out,border-color .3s}
+.tilt{transform-style:preserve-3d}
+.tilt:hover{border-color:var(--ac)}
+.stats .card{padding:16px 18px}
+.stats b{display:block;font:700 28px "Bricolage Grotesque",sans-serif;color:var(--ac)}
+.stats span{font-size:14px;color:var(--mut);line-height:1.4;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card h3{font-size:19px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--chip);color:var(--tx);border-radius:8px;padding:4px 11px;font-size:14px}
+.tl{border-left:2px solid var(--line);margin-left:6px;display:grid;gap:22px}
+.tl .card{margin-left:26px;position:relative}
+.tl .card::before{content:"";position:absolute;left:-36px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
+.meta{color:var(--mut);font-size:14px;margin:-6px 0 12px}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+li{margin:6px 0}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj .chips{margin-top:16px}
+.med{display:flex;align-items:center;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.med span{padding:7px 14px;border-radius:99px;font-weight:500;font-size:14px;color:#1a1204}
+.med .b{background:#cd7f32}.med .s{background:#b9c2d0}.med .g{background:#f0bd4a}
+.med em{color:var(--mut);font-style:normal}
+.contact{display:flex;gap:14px;flex-wrap:wrap}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 5vw 50px}
+.js .rv{opacity:0;translate:0 26px;transition:opacity .8s ease,translate .8s ease}
+.js .rv.in{opacity:1;translate:0 0}
+@media (max-width:640px){nav div a{display:none}section{padding:72px 5vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;translate:0 0}}
 </style>
 </head>
 <body>
-
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<canvas id="particles"></canvas>
-
-<nav>
-  <div class="nav-logo">Rohith <span>Palla</span></div>
-  <ul class="nav-links">
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-glow"><div class="g1"></div><div class="g2"></div><div class="g3"></div></div>
-  <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-badge"><span class="hero-badge-dot"></span>Open to opportunities</div>
-      <h1 class="hero-name">
-        Rohith<br/>
-        <span class="line2">Pa<span class="hi">lla</span></span>
-      </h1>
-      <p class="hero-title">Junior Software Engineer &nbsp;·&nbsp; Data Engineering &amp; Backend Development</p>
-      <p class="hero-desc">Building scalable backend APIs, microservices, and enterprise data warehousing solutions. Proficient in Python, FastAPI, T-SQL and Medallion Architecture — turning raw data into business-ready insights.</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn-primary">📬 Get in Touch</a>
-        <a href="https://github.com/PallaRohith/sql-data-warehouse-project/tree/main" target="_blank" class="btn-outline">⭐ View GitHub</a>
-      </div>
-    </div>
-    <div class="hero-cards">
-      <div class="hcard"><div class="hcard-icon blue">🏗️</div><div><div class="hcard-val">3-Tier</div><div class="hcard-lbl">Medallion Architecture</div></div></div>
-      <div class="hcard"><div class="hcard-icon cyan">✅</div><div><div class="hcard-val">100%</div><div class="hcard-lbl">Pytest Test Coverage</div></div></div>
-      <div class="hcard"><div class="hcard-icon violet">⚡</div><div><div class="hcard-val">FastAPI</div><div class="hcard-lbl">+ GraphQL + WebSockets</div></div></div>
-      <div class="hcard"><div class="hcard-icon gold">🎓</div><div><div class="hcard-val">B.Tech</div><div class="hcard-lbl">CSE — Vaagdevi 2023</div></div></div>
-    </div>
-  </div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<nav><b>Rohith Palla</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button id="th" aria-label="Toggle light or dark theme">☾</button></div></nav>
+<main>
+<section id="hero">
+ <div class="in1">
+  <span class="pill"><i></i>Open to data engineering roles</span>
+  <h1>I build backend systems and data pipelines that hold up in production.</h1>
+  <div class="role" id="ty"></div>
+  <p class="sub">Junior software engineer in Hyderabad. I work with Python, FastAPI and SQL, and I currently verify mission-critical aerospace software.</p>
+  <div class="btns"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="stats">
+  <div class="card tilt"><b>1+ yr</b><span>professional experience</span></div>
+  <div class="card tilt"><b>100%</b><span>Pytest coverage on API suites</span></div>
+  <div class="card tilt"><b>3 tiers</b><span>Medallion data warehouse</span></div>
+  <div class="card tilt"><b>2</b><span>engineering internships</span></div>
+ </div>
 </section>
 
-<!-- SKILLS -->
-<section class="skills-wrap" id="skills">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>Technical Skills</h2><span class="sec-pill">Stack</span><div class="sec-line"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="sk-card reveal"><div class="sk-icon">💻</div><h3>Languages</h3><div class="sk-tags"><span class="sk-tag">Python</span><span class="sk-tag">Java</span><span class="sk-tag">T-SQL</span><span class="sk-tag">SQL</span></div></div>
-      <div class="sk-card reveal"><div class="sk-icon">⚙️</div><h3>Frameworks &amp; Libraries</h3><div class="sk-tags"><span class="sk-tag">FastAPI</span><span class="sk-tag">Flask</span><span class="sk-tag">GraphQL</span><span class="sk-tag">Pytest</span><span class="sk-tag">Pydantic</span></div></div>
-      <div class="sk-card reveal"><div class="sk-icon">🗄️</div><h3>Databases &amp; Data</h3><div class="sk-tags"><span class="sk-tag">PostgreSQL</span><span class="sk-tag">SQL Server</span><span class="sk-tag">Star Schema</span><span class="sk-tag">Medallion</span></div></div>
-      <div class="sk-card reveal"><div class="sk-icon">🔧</div><h3>Tools &amp; DevOps</h3><div class="sk-tags"><span class="sk-tag">Docker</span><span class="sk-tag">GitHub</span><span class="sk-tag">GitLab</span><span class="sk-tag">Postman</span><span class="sk-tag">Swagger</span></div></div>
-      <div class="sk-card reveal"><div class="sk-icon">🔌</div><h3>API &amp; Integration</h3><div class="sk-tags"><span class="sk-tag">REST APIs</span><span class="sk-tag">WebSockets</span><span class="sk-tag">JWT Auth</span><span class="sk-tag">Microservices</span></div></div>
-      <div class="sk-card reveal"><div class="sk-icon">📊</div><h3>Data Engineering</h3><div class="sk-tags"><span class="sk-tag">ETL Pipelines</span><span class="sk-tag">Dimensional Modeling</span><span class="sk-tag">BULK INSERT</span><span class="sk-tag">Data Quality</span></div></div>
-    </div>
-  </div>
+<section id="about">
+ <h2>About</h2>
+ <p class="lead">I started in backend development, building REST and GraphQL APIs with strict validation and full test coverage. I moved toward data engineering because I enjoy the work of making data trustworthy: clean models, repeatable ETL and checks that catch problems early. My current role in independent verification and validation has made me careful about requirements, traceability and root causes.</p>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="exp-wrap" id="experience">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>Professional Experience</h2><span class="sec-pill">Career</span><div class="sec-line"></div>
-    </div>
-    <div class="timeline">
-
-      <div class="exp-item reveal">
-        <div class="exp-dot">💼</div>
-        <div class="exp-body">
-          <div class="exp-top">
-            <div>
-              <div class="exp-company">People Tech Group</div>
-              <div class="exp-role">Junior Software Engineer</div>
-            </div>
-            <div class="exp-right">
-              <div class="exp-dates">Mar 2025 – Nov 2025</div>
-              <div class="exp-loc">Hyderabad, India</div>
-            </div>
-          </div>
-          <div class="exp-divider"></div>
-          <ul class="exp-blist">
-            <li><span class="arrow">▸</span><span class="txt">Designed and delivered scalable <strong>Python REST and GraphQL APIs</strong> using FastAPI for core enterprise modules — TestBench Client, City, and Room.</span></li>
-            <li><span class="arrow">▸</span><span class="txt">Engineered <strong>PostgreSQL database schemas</strong> with relational integrity, implemented <strong>JWT-based authentication</strong>, and enforced strict validation using Pydantic models.</span></li>
-            <li><span class="arrow">▸</span><span class="txt">Built comprehensive <strong>Pytest test suites achieving 100% coverage</strong> across all critical CRUD operations and data constraint scenarios, significantly reducing production defects.</span></li>
-            <li><span class="arrow">▸</span><span class="txt">Implemented <strong>WebSocket channels</strong> for real-time firmware pipeline tracking, eliminating polling overhead in test result aggregation.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item reveal">
-        <div class="exp-dot">🔬</div>
-        <div class="exp-body">
-          <div class="exp-top">
-            <div>
-              <div class="exp-company">People Tech Group</div>
-              <div class="exp-role">Software Engineering Intern</div>
-            </div>
-            <div class="exp-right">
-              <div class="exp-dates">Oct 2024 – Feb 2025</div>
-              <div class="exp-loc">Hyderabad, India</div>
-            </div>
-          </div>
-          <div class="exp-divider"></div>
-          <ul class="exp-blist">
-            <li><span class="arrow">▸</span><span class="txt">Automated cross-platform QA test cases for <strong>GM Motors</strong> using Python across Windows, Linux, and Yocto embedded environments.</span></li>
-            <li><span class="arrow">▸</span><span class="txt">Supported QA automation workflows and hardware device-level testing, contributing to <strong>CI/CD pipeline reliability</strong> for automotive embedded systems.</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item reveal">
-        <div class="exp-dot">🌐</div>
-        <div class="exp-body">
-          <div class="exp-top">
-            <div>
-              <div class="exp-company">Cloud Plinth</div>
-              <div class="exp-role">Intern Consultant – Product Engineering</div>
-            </div>
-            <div class="exp-right">
-              <div class="exp-dates">Apr 2023 – Aug 2023</div>
-              <div class="exp-loc">Remote</div>
-            </div>
-          </div>
-          <div class="exp-divider"></div>
-          <ul class="exp-blist">
-            <li><span class="arrow">▸</span><span class="txt">Enhanced core modules of an open-source <strong>enterprise education management platform</strong> across multi-tenant user environments.</span></li>
-            <li><span class="arrow">▸</span><span class="txt">Implemented complex <strong>relational data models</strong> to ensure data integrity and scalability across institutional hierarchies.</span></li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<section id="skills">
+ <h2>Skills</h2>
+ <p class="lead">The tools I use day to day, grouped by what they are for.</p>
+ <div class="grid">
+  <div class="card tilt rv"><h3>Languages and frameworks</h3><div class="chips"><span>Python</span><span>Java</span><span>T-SQL</span><span>FastAPI</span><span>Flask</span><span>GraphQL</span><span>Pytest</span><span>Pydantic</span></div></div>
+  <div class="card tilt rv"><h3>Databases and data</h3><div class="chips"><span>PostgreSQL</span><span>SQL Server</span><span>ETL pipelines</span><span>Medallion architecture</span><span>Star schema</span><span>Dimensional modeling</span></div></div>
+  <div class="card tilt rv"><h3>Testing and validation</h3><div class="chips"><span>IV&amp;V</span><span>Integration testing</span><span>Test case design</span><span>Requirements traceability</span><span>Defect tracking</span><span>Root cause analysis</span><span>Log analysis</span></div></div>
+  <div class="card tilt rv"><h3>Tools and concepts</h3><div class="chips"><span>Docker</span><span>Git</span><span>GitHub</span><span>GitLab</span><span>Postman</span><span>Swagger</span><span>REST APIs</span><span>WebSockets</span><span>JWT</span><span>Microservices</span></div></div>
+ </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="proj-wrap" id="projects">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>Technical Projects</h2><span class="sec-pill">Portfolio</span><div class="sec-line"></div>
-    </div>
-    <div class="dw-feat reveal">
-      <div class="dw-badge">⭐ Featured Project</div>
-      <h3>Modern SQL Data Warehouse</h3>
-      <p>Enterprise-grade data warehouse using a 3-tier Medallion Architecture to unify transactional sales data from disparate CRM and ERP systems, with automated T-SQL ETL pipelines and a Star Schema Gold layer optimised for BI reporting.</p>
-      <div class="dw-layers">
-        <div class="dw-l b"><div class="dw-ln">🥉 Bronze</div><p>Raw ingestion via BULK INSERT from CRM &amp; ERP CSV sources. Untouched, fully traceable data.</p></div>
-        <div class="dw-l s"><div class="dw-ln">🥈 Silver</div><p>Deduplication via ROW_NUMBER(), TRIM/COALESCE normalisation, data quality enforcement.</p></div>
-        <div class="dw-l g"><div class="dw-ln">🥇 Gold</div><p>Star Schema — fact_sales, dim_customers, dim_products — optimised for BI queries.</p></div>
-      </div>
-      <a href="https://github.com/PallaRohith/sql-data-warehouse-project/tree/main" target="_blank" class="btn-primary" style="display:inline-flex">↗ View on GitHub</a>
-    </div>
-    <div class="proj-grid">
-      <div class="pc reveal">
-        <div class="pc-top"><div class="pc-icon b">⚙️</div><a href="https://github.com/PallaRohith" target="_blank" class="pc-link">↗</a></div>
-        <div class="pc-body">
-          <div class="pc-name">Testing Platform &amp; Microservices Backend</div>
-          <p class="pc-desc">Microservices backend to orchestrate remote hardware testbenches. Low-latency WebSocket channels alongside JWT-secured REST/GraphQL endpoints for real-time job dispatch and pipeline tracking. Containerised with Docker.</p>
-          <div class="pc-stack"><span class="pc-tag">FastAPI</span><span class="pc-tag">GraphQL</span><span class="pc-tag">PostgreSQL</span><span class="pc-tag">Docker</span><span class="pc-tag">WebSockets</span><span class="pc-tag">JWT</span></div>
-        </div>
-      </div>
-      <div class="pc reveal">
-        <div class="pc-top"><div class="pc-icon p">🌾</div><a href="https://github.com/PallaRohith" target="_blank" class="pc-link">↗</a></div>
-        <div class="pc-body">
-          <div class="pc-name">Rice Crop Disease Classification</div>
-          <p class="pc-desc">Computer vision ML model to detect and classify multi-tier rice crop diseases from raw image datasets. End-to-end pipeline from ingestion to inference, outputting actionable preventive insights for early disease detection.</p>
-          <div class="pc-stack"><span class="pc-tag">Python</span><span class="pc-tag">YOLOv8</span><span class="pc-tag">Computer Vision</span><span class="pc-tag">Machine Learning</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="experience">
+ <h2>Experience</h2>
+ <p class="lead">Newest first.</p>
+ <div class="tl">
+  <div class="card tilt rv"><h3>IV&amp;V Engineer</h3><p class="meta">GVR Technolabs Pvt. Ltd. · Aug 2026 – present</p><ul><li>Verify mission-critical embedded software for an aerospace and defense client against system requirements.</li><li>Design and run test cases and procedures, keep requirement-to-test traceability, and follow defects through to closure.</li><li>Analyze logs and output data to confirm correctness and isolate root causes.</li></ul></div>
+  <div class="card tilt rv"><h3>Junior Software Engineer</h3><p class="meta">People Tech Group, Hyderabad · Mar 2025 – Nov 2025</p><ul><li>Designed scalable REST and GraphQL APIs in FastAPI for enterprise TestBench modules, with JWT authentication and Pydantic validation on every endpoint.</li><li>Reached 100% Pytest coverage across CRUD operations and data constraints.</li><li>Added WebSocket channels for real-time firmware pipeline tracking, replacing polling and cutting result aggregation latency.</li></ul></div>
+  <div class="card tilt rv"><h3>Software Engineering Intern</h3><p class="meta">People Tech Group, Hyderabad · Oct 2024 – Feb 2025</p><ul><li>Automated cross-platform QA test cases in Python for GM Motors across Windows, Linux and Yocto embedded systems, speeding up deployment validation.</li></ul></div>
+  <div class="card tilt rv"><h3>Intern Consultant, Product Engineering</h3><p class="meta">Cloud Plinth, remote · Apr 2023 – Aug 2023</p><ul><li>Built relational data models for a multi-tenant enterprise education platform, keeping data consistent across institutional hierarchies.</li></ul></div>
+ </div>
 </section>
 
-<!-- EDUCATION -->
-<section class="edu-wrap" id="education">
-  <div class="container">
-    <div class="sec-head reveal"><h2>Education</h2><span class="sec-pill">Academic</span><div class="sec-line"></div></div>
-    <div class="edu-card reveal">
-      <div class="edu-icon">🎓</div>
-      <div>
-        <div class="edu-deg">B.Tech in Computer Science &amp; Engineering</div>
-        <div class="edu-school">Vaagdevi Engineering College</div>
-        <div class="edu-meta">Jul 2019 – Nov 2023 &nbsp;·&nbsp; Warangal, India</div>
-        <div class="edu-tags">
-          <span class="edu-tag">Data Structures &amp; Algorithms</span>
-          <span class="edu-tag">Database Systems</span>
-          <span class="edu-tag">Operating Systems</span>
-          <span class="edu-tag">Artificial Intelligence</span>
-          <span class="edu-tag">Software Engineering</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="projects">
+ <h2>Projects</h2>
+ <p class="lead">Two projects that show how I think about data and services.</p>
+ <div class="proj">
+  <div class="card tilt rv"><h3>Modern SQL Data Warehouse</h3>
+   <div class="med"><span class="b">Bronze</span><em>raw</em><span class="s">Silver</span><em>clean</em><span class="g">Gold</span><em>BI-ready</em></div>
+   <ul><li>Three-tier Medallion warehouse that unifies CRM and ERP sales data through automated T-SQL ETL stored procedures (BULK INSERT, ROW_NUMBER, TRIM, COALESCE).</li><li>Star schema Gold layer (fact_sales, dim_customers, dim_products) built for BI reports and ad-hoc analysis.</li></ul>
+   <div class="chips"><span>SQL Server</span><span>T-SQL</span><span>Medallion</span><span>SSMS</span></div></div>
+  <div class="card tilt rv"><h3>Testing Platform and Microservices Backend</h3>
+   <ul style="margin-top:16px"><li>Dockerized microservices framework that orchestrates remote hardware testbenches.</li><li>JWT-secured REST and GraphQL endpoints, with WebSocket real-time job tracking.</li></ul>
+   <div class="chips"><span>FastAPI</span><span>GraphQL</span><span>PostgreSQL</span><span>Docker</span><span>WebSockets</span><span>JWT</span></div></div>
+ </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-wrap" id="contact">
-  <div class="container">
-    <div class="sec-head reveal"><h2>Let's Connect</h2><span class="sec-pill">Contact</span><div class="sec-line"></div></div>
-    <div class="contact-grid">
-      <div class="reveal">
-        <p class="contact-desc">Passionate about building scalable backend systems and engineering data pipelines that turn raw information into actionable insights. Open to roles in backend development, data engineering, and API design.</p>
-      </div>
-      <div class="contact-links reveal">
-        <a href="mailto:pallarohith3642@gmail.com" class="cl"><div class="cl-ic">✉️</div><div><div class="cl-lbl">Email</div><div class="cl-val">pallarohith3642@gmail.com</div></div></a>
-        <a href="tel:+917093883642" class="cl"><div class="cl-ic">📞</div><div><div class="cl-lbl">Phone</div><div class="cl-val">+91 7093883642</div></div></a>
-        <a href="https://www.linkedin.com/in/rohith-palla-1671b9238/" target="_blank" class="cl"><div class="cl-ic">💼</div><div><div class="cl-lbl">LinkedIn</div><div class="cl-val">rohith-palla-1671b9238</div></div></a>
-        <a href="https://github.com/PallaRohith/sql-data-warehouse-project/tree/main" target="_blank" class="cl"><div class="cl-ic">💻</div><div><div class="cl-lbl">GitHub</div><div class="cl-val">PallaRohith</div></div></a>
-      </div>
-    </div>
-  </div>
+<section id="education">
+ <h2>Education</h2>
+ <div class="card tilt rv" style="max-width:560px;margin-top:20px"><h3>B.Tech, Computer Science and Engineering</h3><p class="meta" style="margin:8px 0 0">Vaagdevi Engineering College, Warangal · 2023</p></div>
 </section>
 
-<footer>
-  <p>© 2025 Rohith Palla &nbsp;·&nbsp; Hyderabad, India</p>
-  <p>Junior Software Engineer · Data Engineering</p>
-</footer>
+<section id="contact">
+ <h2>Contact</h2>
+ <p class="lead">I’m looking for data engineering roles. Send me a message and I’ll reply soon.</p>
+ <div class="contact"><a class="btn p" href="mailto:pallarohith3642@gmail.com">pallarohith3642@gmail.com</a><a class="btn" href="https://github.com/PallaRohith" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/rohith-palla-1671b9238" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+</main>
+<footer>© 2026 Rohith Palla · Hyderabad, India</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* ── CURSOR ── */
-const cur = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-(function animRing(){rx+=(mx-rx)*.13;ry+=(my-ry)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
-
-/* ── PARTICLES ── */
-const canvas=document.getElementById('particles');
-const ctx=canvas.getContext('2d');
-let W,H,pts=[];
-function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
-resize();window.addEventListener('resize',resize);
-
-class Pt{
-  constructor(){this.reset()}
-  reset(){
-    this.x=Math.random()*W;this.y=Math.random()*H;
-    this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;
-    this.r=Math.random()*1.8+.4;
-    this.a=Math.random()*.5+.1;this.life=0;this.maxLife=200+Math.random()*200;
-  }
-  update(){
-    this.x+=this.vx;this.y+=this.vy;this.life++;
-    if(this.x<0||this.x>W||this.y<0||this.y>H||this.life>this.maxLife)this.reset();
-  }
-  draw(){
-    const prog=this.life/this.maxLife;
-    const alpha=this.a*Math.sin(Math.PI*prog);
-    ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(99,179,237,${alpha})`;ctx.fill();
-  }
-}
-for(let i=0;i<90;i++)pts.push(new Pt());
-
-// mouse parallax offset
-let mox=0,moy=0;
-document.addEventListener('mousemove',e=>{mox=(e.clientX/W-.5)*20;moy=(e.clientY/H-.5)*20});
-
-function drawLines(){
-  for(let i=0;i<pts.length;i++){
-    for(let j=i+1;j<pts.length;j++){
-      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<120){
-        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
-        ctx.strokeStyle=`rgba(99,179,237,${.12*(1-d/120)})`;ctx.lineWidth=.6;ctx.stroke();
-      }
-    }
-  }
-}
-
-// mouse attraction
-document.addEventListener('mousemove',e=>{
-  pts.forEach(p=>{
-    const dx=e.clientX-p.x,dy=e.clientY-p.y;
-    const d=Math.sqrt(dx*dx+dy*dy);
-    if(d<180){p.vx+=dx/d*.08;p.vy+=dy/d*.08;}
-    const spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
-    if(spd>1.5){p.vx/=spd;p.vy/=spd;}
-  });
-});
-
-function loop(){
-  ctx.clearRect(0,0,W,H);
-  pts.forEach(p=>{p.update();p.draw()});
-  drawLines();
-  requestAnimationFrame(loop);
-}
-loop();
-
-/* ── SCROLL REVEAL ── */
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-/* ── HERO TILT on mouse ── */
-const heroLeft=document.querySelector('.hero-left');
-document.querySelector('.hero').addEventListener('mousemove',e=>{
-  const r=e.currentTarget.getBoundingClientRect();
-  const xp=(e.clientX-r.left)/r.width-.5;
-  const yp=(e.clientY-r.top)/r.height-.5;
-  if(heroLeft)heroLeft.style.transform=`rotateY(${xp*4}deg) rotateX(${-yp*3}deg)`;
-});
-document.querySelector('.hero').addEventListener('mouseleave',()=>{
-  if(heroLeft)heroLeft.style.transform='';
-});
+(function(){
+var R=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function dark(){return R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+var th=document.getElementById('th');
+function icon(){th.textContent=dark()?'☀':'☾'}icon();
+th.onclick=function(){var n=dark()?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('th',n)}catch(e){}icon()};
+// typing roles
+var roles=['Python backend developer','Aspiring data engineer','IV&V engineer'],ri=0,ci=0,dl=0,ty=document.getElementById('ty');
+function type(){var w=roles[ri];ci+=dl?-1:1;ty.textContent=w.slice(0,ci);var d=dl?35:70;
+if(!dl&&ci===w.length){dl=1;d=1500}else if(dl&&ci===0){dl=0;ri=(ri+1)%roles.length;d=300}setTimeout(type,d)}
+if(RM)ty.textContent=roles[0];else type();
+// reveal
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+else els.forEach(function(e){e.classList.add('in')});
+// 3D tilt cards
+document.querySelectorAll('.tilt').forEach(function(el){
+el.addEventListener('pointermove',function(e){if(e.pointerType==='touch'||RM)return;var b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform='perspective(800px) rotateX('+(-y*9)+'deg) rotateY('+(x*11)+'deg)'});
+el.addEventListener('pointerleave',function(){el.style.transform=''})});
+// progress bar
+var bar=document.getElementById('bar');
+function prog(){bar.style.transform='scaleX('+(scrollY/Math.max(1,R.scrollHeight-innerHeight))+')'}
+addEventListener('scroll',prog,{passive:true});prog();
+// Three.js scene: Bronze, Silver and Gold rings (Medallion layers) with data flowing upward
+var T=window.THREE;if(!T)return;
+var cv=document.getElementById('gl'),r;
+try{r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+var s=new T.Scene(),c=new T.PerspectiveCamera(50,1,.1,100);c.position.z=9;
+s.add(new T.AmbientLight(0xffffff,.7));var L=new T.PointLight(0xffffff,1.3);L.position.set(5,5,8);s.add(L);
+var g=new T.Group();s.add(g);var rings=[];
+[[0xcd7f32,2.4,-1.4],[0xaab4c4,1.8,0],[0xf0bd4a,1.2,1.4]].forEach(function(d){
+var m=new T.Mesh(new T.TorusGeometry(d[1],.1,16,96),new T.MeshStandardMaterial({color:d[0],metalness:.8,roughness:.3,emissive:d[0],emissiveIntensity:.18}));
+m.rotation.x=Math.PI/2;m.position.y=d[2];g.add(m);rings.push(m)});
+var core=new T.Mesh(new T.IcosahedronGeometry(.6,1),new T.MeshBasicMaterial({color:0xf0bd4a,wireframe:true}));g.add(core);
+var N=420,pp=new Float32Array(N*3),pc=new Float32Array(N*3),sp=[],i;
+for(i=0;i<N;i++){var a=Math.random()*6.283,rr=Math.random()*2.3;pp[i*3]=Math.cos(a)*rr;pp[i*3+1]=Math.random()*3.8-1.9;pp[i*3+2]=Math.sin(a)*rr;sp.push(.004+Math.random()*.012)}
+var pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('color',new T.BufferAttribute(pc,3));
+g.add(new T.Points(pg,new T.PointsMaterial({size:.06,vertexColors:true})));
+var B=[.8,.5,.2],S=[.67,.71,.77],G=[.94,.74,.29];
+function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+var sp2=new Float32Array(1500);for(i=0;i<500;i++){var u=Math.random()*6.283,v=Math.acos(2*Math.random()-1),q=22+Math.random()*18;sp2[i*3]=q*Math.sin(v)*Math.cos(u);sp2[i*3+1]=q*Math.sin(v)*Math.sin(u);sp2[i*3+2]=q*Math.cos(v)}
+var sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp2,3));
+var sm=new T.PointsMaterial({size:.09,transparent:true,opacity:.7});s.add(new T.Points(sg,sm));
+function size(){r.setSize(innerWidth,innerHeight,false);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function tick(t){requestAnimationFrame(tick);if(document.hidden)return;
+var k=RM?0:t*.001,sy=scrollY,p=Math.min(sy/innerHeight,1.5),wide=innerWidth>860;
+g.rotation.y=k*.35+sy*.0015+mx*.6;g.rotation.x=.4+my*.3;
+g.position.x+=((wide?2.8:0)*(1-Math.min(p,1)*.6)-g.position.x)*.06;
+g.position.y+=((wide?0:2.3)-sy*.0012-g.position.y)*.06;
+g.scale.setScalar(wide?1:.7);
+cv.style.opacity=Math.max(.2,1-p*.8);
+rings.forEach(function(m,j){m.rotation.z=k*(.4+j*.3)*(j%2?-1:1)});
+core.rotation.x=k;core.rotation.y=k*.7;
+for(var n=0;n<N;n++){if(!RM)pp[n*3+1]+=sp[n];if(pp[n*3+1]>1.9)pp[n*3+1]=-1.9;var f=(pp[n*3+1]+1.9)/3.8,col=f<.5?mix(B,S,f*2):mix(S,G,(f-.5)*2);pc[n*3]=col[0];pc[n*3+1]=col[1];pc[n*3+2]=col[2]}
+pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+sm.color.setHex(dark()?0x9fb4d8:0x334155);
+r.render(s,c)}
+requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
